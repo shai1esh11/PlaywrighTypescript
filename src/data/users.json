@@ -1,0 +1,26 @@
+
+{
+ "users":[
+
+ {
+   "role":"Admin",
+   "username":"ACSBLR_0054",
+   "password":"Kale@JAN2526"
+ },
+
+
+ {
+   "role":"GalaxyAdmin",
+   "username":"Kale",
+   "password":"Kale@123"
+ },
+
+
+ {
+   "role":"Customer",
+   "username":"customer",
+   "password":"customer123"
+ }
+
+ ]
+}

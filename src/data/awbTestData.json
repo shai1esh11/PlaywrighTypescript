@@ -1,0 +1,26 @@
+{
+    "awb": {
+        "awbPrefix": "312",
+        "destinationAirport": "del",
+        "packageCount": "10",
+        "grossWeight": "60",
+        "flightNo": "1111",
+        "carrier": "6e",
+        "consignee": "kale Consignee",
+        "consigneeAddress": "pune",
+        "consigneeCity": "delhi",
+        "consigneePinCode": "411001",
+        "consigneeName": "kale Consignee",
+        "length": "40",
+        "width": "40",
+        "height": "40"
+    },
+
+    "VehicleDetails": {
+        "driverLicenseNo": "638768874",
+        "driverName": "DA21TT2322",
+        "driverMobileNo": "8465874638",
+        "agentMobileNo": "6548838387",
+        "remarks": "testgto"
+    }
+}
