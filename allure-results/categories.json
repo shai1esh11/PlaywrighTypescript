@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Application Errors",
+    "matchedStatuses": [
+      "failed"
+    ],
+    "messageRegex": "ApplicationError|System\\.Exception"
+  },
+  {
+    "name": "Authentication Failures",
+    "matchedStatuses": [
+      "failed"
+    ],
+    "messageRegex": "Login|Unauthorized|Session|authentication"
+  },
+  {
+    "name": "Timeout Failures",
+    "matchedStatuses": [
+      "failed"
+    ],
+    "messageRegex": "Timeout|exceeded"
+  },
+  {
+    "name": "Locator Failures",
+    "matchedStatuses": [
+      "failed"
+    ],
+    "messageRegex": "locator|strict mode violation|element"
+  }
+]

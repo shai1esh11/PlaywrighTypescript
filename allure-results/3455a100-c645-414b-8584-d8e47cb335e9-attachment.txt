@@ -1,0 +1,9 @@
+ACS URL: https://bialuat.cargobyblr.in/BIAL_ACS_UAT/UI/FFMAWBNewDomestic.aspx#1000Export
+Air Waybill no.: 16007983
+Generated AWB: 16007983
+ACS Shipment Created with AWB No =16007983
+Vehicle Token Successfully generated VT = : OBVT2607120009
+Vehicle Token: OBVT2607120009
+Waiting for Galaxy synchronization...
+Attempt 1 : Shipment not available
+Attempt 2 : Shipment available

@@ -4,7 +4,14 @@ export class BrowserActions {
 
     static async click(locator: Locator) {
         await locator.waitFor({ state: 'visible' });
-        await locator.scrollIntoViewIfNeeded();
+        try{
+            await locator.scrollIntoViewIfNeeded();
+        }
+        catch(error)
+        {
+            
+        }
+        
         await locator.click();
     }
 

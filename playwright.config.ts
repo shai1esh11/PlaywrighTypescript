@@ -15,7 +15,10 @@ import dotenv from 'dotenv';
 export default defineConfig({
   testDir: './tests',
     reporter: [
-    ['html'],
+       ['list'],
+    ['html', {
+      outputFolder: 'playwright-report',
+      open: 'never'}],
     ['allure-playwright']
   ],
   /* Run tests in files in parallel */
@@ -55,28 +58,18 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+    //  dependencies: ['setup'],
+
       use: {
         
-        // 1. Unpack the default Desktop Chrome profile (User-Agent, etc.)
-        ...devices['Desktop Chrome'],
-
-        // 2. CRITICAL: Clear the preset's scale factor to stop the window from shrinking
-        deviceScaleFactor: undefined,
-
-        // 3. Clear the preset's hardcoded 1280x720 resolution mapping
-        viewport: null,
-        storageState: 'playwright/.auth/acs-auth.json',
-
-
-        // 4. Force the underlying Chromium app instance to maximize
-        launchOptions: {
-          headless: false, // Must be false to visually see maximization
-          args: ['--start-maximized'],
-        },
-        
-
-        
-        
+      ...devices['Desktop Chrome'],
+      viewport: null,
+      deviceScaleFactor: undefined,
+      storageState: 'playwright/.auth/acs-auth.json',
+      launchOptions: {
+        headless: false,
+        args: ['--start-maximized'],
+      }
       },
   
       

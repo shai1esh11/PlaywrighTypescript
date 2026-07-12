@@ -1,0 +1,3 @@
+ACS URL: https://bialuat.cargobyblr.in/BIAL_ACS_UAT/UI/ApplicationError.aspx?UserName=#1000Export
+Air Waybill no.: 13075893
+Generated AWB: 13075893

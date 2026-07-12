@@ -16,6 +16,8 @@ await page.goto(config.acsURL);
 
 await loginPage.login(admin.username, admin.password);
 
+console.log(await page.url())
+
 await page.context().storageState({
 
 path: 'playwright/.auth/acs-auth.json'

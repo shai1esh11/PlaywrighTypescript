@@ -1,47 +1,80 @@
-import { test as base } from '@playwright/test';
+import { test as base, BrowserContext, Page } from '@playwright/test';
+
 import { ACSLoginPage } from '../pages/ACS/ACSLoginPage';
 import { ACSCreateAWBPage } from '../pages/ACS/ACSCreateAWBPage';
 import { ACSAwbListPage } from '../pages/ACS/ACSAwbListPage';
+
 import { GalaxyLoginPage } from '../pages/Galaxy/GalaxyLoginPage';
 import { VCTAcceptancePage } from '../pages/Galaxy/VCTAcceptancePage';
+
 
 type Pages = {
     loginPage: ACSLoginPage;
     createAWB: ACSCreateAWBPage;
     awbListPage: ACSAwbListPage;
+
+    galaxyContext: BrowserContext;
+    galaxyPage: Page;
     galaxyLoginPage: GalaxyLoginPage;
     VCTAcceptancePage: VCTAcceptancePage;
 };
 
+
 export const test = base.extend<Pages>({
+
+    // ----------------------------
+    // ACS (default Playwright page)
+    // ----------------------------
+
     loginPage: async ({ page }, use) => {
-        const loginPage = new ACSLoginPage(page);
-
-        await use(loginPage);
+        await use(new ACSLoginPage(page));
     },
-        createAWB: async ({ page }, use) => {
-        const createAWB = new ACSCreateAWBPage(page);
 
-        await use(createAWB);
+
+    createAWB: async ({ page }, use) => {
+        await use(new ACSCreateAWBPage(page));
     },
-        awbListPage: async ({ page }, use) => {
-            const awbListPage = new ACSAwbListPage(page);
 
-            await use(awbListPage);
-        },
-        galaxyLoginPage: async ({ page }, use) => {
-            const galaxyLoginPage = new GalaxyLoginPage(page);
 
-            await use(galaxyLoginPage);
-        },
-        VCTAcceptancePage: async ({ page }, use) => {
-            const vctAcceptancePage = new VCTAcceptancePage(page);
+    awbListPage: async ({ page }, use) => {
+        await use(new ACSAwbListPage(page));
+    },
 
-            await use(vctAcceptancePage);
-        }
-        
+
+    // ----------------------------
+    // Galaxy (separate context)
+    // ----------------------------
+
+    galaxyContext: async ({ browser }, use) => {
+
+        const context = await browser.newContext();
+
+        await use(context);
+
+        await context.close();
+    },
+
+
+    galaxyPage: async ({ galaxyContext }, use) => {
+
+        const page = await galaxyContext.newPage();
+
+        await use(page);
+    },
+
+
+    galaxyLoginPage: async ({ galaxyPage }, use) => {
+
+        await use(new GalaxyLoginPage(galaxyPage));
+    },
+
+
+    VCTAcceptancePage: async ({ galaxyPage }, use) => {
+
+        await use(new VCTAcceptancePage(galaxyPage));
+    }
+
 });
-
 
 
 export { expect } from '@playwright/test';

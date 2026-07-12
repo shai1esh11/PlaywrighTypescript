@@ -1,0 +1,11 @@
+https://bialuat.cargobyblr.in/BIAL_ACS_UAT/UI/FFMAWBNewDomestic.aspx#1000Export
+AWB List
+Air Waybill no.: 17915645
+ACS Shipment Created with AWB No =17915645
+Vehicle Token Successfully generated VT = : OBVT2607120004
+Waiting for Galaxy synchronization...
+Attempt 1 : Shipment not available
+Attempt 2 : Shipment not available
+Attempt 3 : Shipment not available
+Attempt 4 : Shipment not available
+Attempt 5 : Shipment available

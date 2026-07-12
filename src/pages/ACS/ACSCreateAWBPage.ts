@@ -80,7 +80,7 @@ export class ACSCreateAWBPage extends BasePage{
         }
 
         async createAWB(awbData: any, awbNo: string) {
-            await this.click(this.okonLogin);
+          //  await this.click(this.okonLogin);
             await this.click(this.eAwb);
             await this.click(this.createAwb);
             await this.fill(this.AWBPrefix, awbData.awbPrefix);

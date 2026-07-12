@@ -2,6 +2,7 @@
 
 import { test, expect } from '../../src/fixtures/pages.fixture';
 
+
 import { ACSLoginPage } 
 from '../../src/pages/ACS/ACSLoginPage';
 
@@ -27,6 +28,8 @@ import { RandomDataGenerator } from '../../src/utils/RandomDataGenerator';
 import { GalaxyLoginPage } from '../../src/pages/Galaxy/GalaxyLoginPage';
 import { VCTAcceptancePage } from '../../src/pages/Galaxy/VCTAcceptancePage';
 
+test.use({ storageState: 'playwright/.auth/acs-auth.json' });
+
 test('BIAL Create AWB Test', async ({page, loginPage, createAWB,awbListPage, galaxyLoginPage, VCTAcceptancePage})=>{
 
 test.setTimeout(3 * 60 * 1000);
@@ -35,14 +38,18 @@ test.setTimeout(3 * 60 * 1000);
 
 
 
-await page.goto(
-config.acsURL
-);
+//await page.goto(config.acsURL);
 
 
-const admin = TestData.getUserByRole('Admin');
+//const admin = TestData.getUserByRole('Admin');
 
-await loginPage.login(admin.username,admin.password);
+//await loginPage.login(admin.username,admin.password);
+
+await page.goto("https://bialuat.cargobyblr.in/BIAL_ACS_UAT/UI/FFMAWBNewDomestic.aspx#1000Export");
+
+console.log(await page.url());
+
+console.log(await page.title());
     
 
 const awbData = testDataReader.getAWBData();

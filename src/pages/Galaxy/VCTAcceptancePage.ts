@@ -91,10 +91,13 @@ this.vctCompleteMessage=page.locator('iframe[name="anil"]').contentFrame().locat
         await this.fill(this.heightField, awbData.height);
         await this.click(this.acceptCargoButton);
         await this.page.waitForTimeout(400);
-        await this.click(this.submitButton);
+      //  this.scrollIntoElement(this.submitButton);
+        await this.submitButton.click();
+      //  await this.click(this.submitButton);
         await this.page.waitForTimeout(2000);
-        await this.click(this.completeButton);
-        await this.page.waitForTimeout(200);
+      //  await this.click(this.completeButton);
+        await this.completeButton.click();
+        
         await expect(this.vctCompleteMessage).toContainText("Complete acceptance is done.",{ timeout: 30000 });
         console.log("Galaxy Acceptance Completed Successfully");
         await this.page.screenshot({ path: 'screenshots/GHA_VCT_Acceptance.png' });
