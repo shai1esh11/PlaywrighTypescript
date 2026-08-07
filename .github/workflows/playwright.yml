@@ -42,7 +42,7 @@ jobs:
           EOF
 
       - name: Run Playwright tests
-        run: npx run tests/smoke
+        run: npm run smoke
 
       - name: Upload Playwright report
         if: always()
