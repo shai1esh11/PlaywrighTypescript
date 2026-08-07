@@ -10,3 +10,7 @@ node_modules/
 allure-results/
 allure-report/
 environments/UAt.env
+.env 
+enviroments/.env 
+enviroments/UAT.env 
+environments/UAT.env 
