@@ -2,22 +2,19 @@ name: Playwright Tests
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   pull_request:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   test:
-    name: Run Playwright Tests
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -28,6 +25,21 @@ jobs:
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
+
+      - name: Create environment file
+        run: |
+          mkdir -p environments
+          cat > environments/UAT.env <<EOF
+          ENVIRONMENT=${{ secrets.ENVIRONMENT }}
+          ACS_URL=${{ secrets.ACS_URL }}
+          ACS_USER_USERNAME=${{ secrets.ACS_USER_USERNAME }}
+          ACS_USER_PASSWORD=${{ secrets.ACS_USER_PASSWORD }}
+          ACS_AIRLINE_USERNAME=${{ secrets.ACS_AIRLINE_USERNAME }}
+          ACS_AIRLINE_PASSWORD=${{ secrets.ACS_AIRLINE_PASSWORD }}
+          GALAXY_URL=${{ secrets.GALAXY_URL }}
+          GALAXY_USERNAME=${{ secrets.GALAXY_USERNAME }}
+          GALAXY_PASSWORD=${{ secrets.GALAXY_PASSWORD }}
+          EOF
 
       - name: Run Playwright tests
         run: npx playwright test
