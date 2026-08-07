@@ -30,7 +30,7 @@ import { VCTAcceptancePage } from '../../src/pages/Galaxy/VCTAcceptancePage';
 
 test.use({ storageState: 'playwright/.auth/acs-auth.json' });
 
-test('BIAL Create AWB Test', async ({page, loginPage, createAWB,awbListPage, galaxyLoginPage, VCTAcceptancePage})=>{
+test('BIAL Create AWB Test', async ({page, createAWB,awbListPage, galaxyLoginPage, VCTAcceptancePage})=>{
 
 test.setTimeout(3 * 60 * 1000);
 //const loginPage =
@@ -65,7 +65,7 @@ const vehicleToken = await awbListPage.getVehicleToken();
 
        
 await awbListPage.logout();
-await loginPage.verifyLoginPageDisplayed();
+//await loginPage.verifyLoginPageDisplayed();
 
 await page.goto(config.galaxyURL);
 

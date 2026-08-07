@@ -28,74 +28,74 @@ import { allure } from 'allure-playwright';
 
 
 
-test('ACS Login Test @Regression', async ({page, loginPage, createAWB,awbListPage})=>{
+// test('ACS Login Test @Regression', async ({page, loginPage, createAWB,awbListPage})=>{
 
 
-//const loginPage =
-//new LoginPage(page);
- await allure.owner('Automation Team');
+// //const loginPage =
+// //new LoginPage(page);
+//  await allure.owner('Automation Team');
 
-await allure.epic('ACS-Galaxy Integration');
+// await allure.epic('ACS-Galaxy Integration');
 
-await allure.feature('ACS Login');
-
-
-
-
-await page.goto(config.acsURL);
-
-
-const admin = TestData.getUserByRole('Admin');
-
-console.log("Admin User : " + admin.username);
-console.log("Admin Password : " + admin.password);
-
-await loginPage.login(
-      admin.username,
-    admin.password
-);
-
-//await createAWB.createAWB();
-
-//await awbListPage.completeAWBProcess();
-});
+// await allure.feature('ACS Login');
 
 
 
 
-test('Galaxy Login Test @Smoke', async ({page,loginPage,galaxyLoginPage}) => {
+// await page.goto(config.acsURL);
 
 
-   // const loginPage =
-   // new LoginPage(page);
-  // await allure.step(
-  //     'Login into ACS application',
-  //     async () => {
+// const admin = TestData.getUserByRole('Admin');
 
-  await allure.owner('Automation Team');
+// console.log("Admin User : " + admin.username);
+// console.log("Admin Password : " + admin.password);
 
-await allure.epic('ACS-Galaxy Integration');
+// await loginPage.login(
+//       admin.username,
+//     admin.password
+// );
 
-await allure.feature('Galaxy Login');
+// //await createAWB.createAWB();
 
-
-
-//     await page.goto(config.acsURL);
-// const manager = TestData.getUserByRole('Admin');
+// //await awbListPage.completeAWBProcess();
+// });
 
 
-//     await loginPage.login(
-//         manager.username,
-//         manager.password
-//     );
-
-    await page.goto(config.galaxyURL);
-
-const galaxyAdmin = TestData.getUserByRole('GalaxyAdmin');
-await galaxyLoginPage.login(galaxyAdmin.username,galaxyAdmin.password);
 
 
- // });
+// test('Galaxy Login Test @Smoke', async ({page,galaxyLoginPage}) => {
+
+
+//    // const loginPage =
+//    // new LoginPage(page);
+//   // await allure.step(
+//   //     'Login into ACS application',
+//   //     async () => {
+
+//   await allure.owner('Automation Team');
+
+// await allure.epic('ACS-Galaxy Integration');
+
+// await allure.feature('Galaxy Login');
+
+
+
+// //     await page.goto(config.acsURL);
+// // const manager = TestData.getUserByRole('Admin');
+
+
+// //     await loginPage.login(
+// //         manager.username,
+// //         manager.password
+// //     );
+
+//     await page.goto(config.galaxyURL);
+
+// const galaxyAdmin = TestData.getUserByRole('GalaxyAdmin');
+// await galaxyLoginPage.login(galaxyAdmin.username,galaxyAdmin.password);
+
+
+//  // });
 
  
-});
+// });

@@ -27,8 +27,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
+ 
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? undefined : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -41,7 +42,8 @@ export default defineConfig({
    screenshot: 'only-on-failure',
 
     video: 'retain-on-failure',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
+    
     launchOptions: {
           args: ['--start-maximized'],
         },
@@ -58,7 +60,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-    //  dependencies: ['setup'],
+      dependencies: ['setup'],
 
       use: {
         
@@ -75,14 +77,21 @@ export default defineConfig({
       
       
     },
+   {
+    name: 'setup',
+    testMatch: /tests\/setup\/.*\.setup\.ts/,
+    
+  },
 
     {
       name: 'firefox',
+      dependencies: ['setup'],
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      dependencies: ['setup'],
       use: { ...devices['Desktop Safari'] },
     },
 

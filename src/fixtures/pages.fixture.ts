@@ -9,7 +9,7 @@ import { VCTAcceptancePage } from '../pages/Galaxy/VCTAcceptancePage';
 
 
 type Pages = {
-    loginPage: ACSLoginPage;
+  //  loginPage: ACSLoginPage;
     createAWB: ACSCreateAWBPage;
     awbListPage: ACSAwbListPage;
 
@@ -26,9 +26,9 @@ export const test = base.extend<Pages>({
     // ACS (default Playwright page)
     // ----------------------------
 
-    loginPage: async ({ page }, use) => {
-        await use(new ACSLoginPage(page));
-    },
+    // loginPage: async ({ page }, use) => {
+    //     await use(new ACSLoginPage(page));
+    // },
 
 
     createAWB: async ({ page }, use) => {
