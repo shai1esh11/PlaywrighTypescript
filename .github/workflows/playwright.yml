@@ -50,4 +50,8 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report/
+<<<<<<< HEAD
           retention-days: 30
+=======
+          retention-days: 30
+>>>>>>> f19110c561d944121f06c36da9a6f873fd8cf241
